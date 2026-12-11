@@ -97,12 +97,19 @@ export function PouringGame({ language, onGoToQuiz }: PouringGameProps) {
             ladleHeight: Math.max(15, prev.ladleHeight - 2),
           };
         }
-        // Maintain steady basin-full pour without overflowing
-        const targetTilt = prev.basinLevel > 85 ? 30 : 38;
+        // Fill basin briskly to 45% first, then hold equilibrium at 65–82%
+        const targetTilt =
+          prev.basinLevel < 45
+            ? 42
+            : prev.basinLevel > 82
+              ? 24
+              : prev.basinLevel < 65
+                ? 36
+                : 29;
         const nextTilt =
           prev.tiltAngle < targetTilt
-            ? Math.min(targetTilt, prev.tiltAngle + 4)
-            : Math.max(targetTilt, prev.tiltAngle - 2);
+            ? Math.min(targetTilt, prev.tiltAngle + 6)
+            : Math.max(targetTilt, prev.tiltAngle - 3);
         return {
           ...prev,
           slagRemaining: 0,
