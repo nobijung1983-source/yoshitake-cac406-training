@@ -116,8 +116,8 @@ export function stepPouringSimulation(state: SimState, dt: number): SimState {
   }
 
   const metalPoured = Math.min(ladleMetal, pourRate * dt);
-  ladleMetal = Math.max(0, ladleMetal - metalPoured * 0.85);
-  basinLevel = Math.min(115, basinLevel + metalPoured * 2.1);
+  ladleMetal = Math.max(0, ladleMetal - metalPoured * 0.72);
+  basinLevel = Math.min(115, basinLevel + metalPoured * 1.45);
 
   // Flow through Ceramic Foam Filter into Sprue Well (แอ่งพักด้านล่าง), then well up into angled runner -> cavity
   const filterClogFactor = filterSlagTrapped > 60 ? 0.68 : 1.0;
@@ -182,7 +182,7 @@ export function stepPouringSimulation(state: SimState, dt: number): SimState {
       defects = addDefect(defects, 'erosion', cavityFill, 4);
     }
     alertKey = 'tooFast';
-  } else if (hasStartedPour && cavityFill > 8 && basinLevel < 15 && cavityFill < 95) {
+  } else if (hasStartedPour && cavityFill > 18 && basinLevel < 12 && cavityFill < 95) {
     if (Math.random() < dt * 1.4 * part.sensitivity.gas) {
       defects = addDefect(defects, 'gas', cavityFill);
     }
